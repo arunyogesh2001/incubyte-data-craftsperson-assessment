@@ -1,0 +1,5 @@
+// One role per region; apply filter to dim_region (propagates to facts via region relationship)
+Role: India  -> dim_region[region] = "India"
+Role: UK     -> dim_region[region] = "UK"
+Role: US     -> dim_region[region] = "US"
+// Tested: View As each role -> only that region's rows in fact_sales/fact_refunds/targets; totals cross-checked to outputs/monthly_net_revenue.csv.

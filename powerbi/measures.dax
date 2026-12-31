@@ -1,0 +1,11 @@
+// Mark dim_date as date table; fiscal year Apr-Mar via fiscal_year/fiscal_month_no columns.
+Net Sales = SUM(fact_sales[net_sales_inr])
+Refunds = SUM(fact_refunds[refund_inr])
+Net Revenue = [Net Sales] - [Refunds]
+Orders = DISTINCTCOUNT(fact_sales[order_key])  // order_key = channel & "|" & order_id calculated column
+AOV = DIVIDE([Net Sales],[Orders])
+Return Rate = DIVIDE([Refunds],[Net Sales])
+Net Revenue LY = CALCULATE([Net Revenue], SAMEPERIODLASTYEAR(dim_date[date_key]))
+YoY Growth % = DIVIDE([Net Revenue]-[Net Revenue LY],[Net Revenue LY])
+Target = SUM(targets_fy26[target_inr])
+Target Attainment % = DIVIDE([Net Revenue],[Target])
